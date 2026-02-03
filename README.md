@@ -1,5 +1,10 @@
 # Restaurant Order Management System
 
+
+
+[![Specification](https://img.shields.io/badge/Spec-PDF-blue?style=for-the-badge&logo=adobeacrobat&logoColor=white)](https://github.com/SirToeTeo/progetto_api/blob/main/pdf/Specifica_2023_2024.pdf)
+[![Presentation](https://img.shields.io/badge/Presentation-PDF-orange?style=for-the-badge&logo=adobeacrobat&logoColor=white)](https://github.com/SirToeTeo/progetto_api/blob/main/pdf/Presentazione%20PFAPI%202023-2024.pdf)
+
 A C-based order fulfillment system that simulates a restaurant kitchen managing recipes, ingredient inventory, order preparation, and delivery logistics with real-time constraints.
 
 ## Overview
@@ -11,39 +16,6 @@ This project implements a complete order management pipeline that handles:
 - Automatic delivery truck scheduling and loading optimization
 
 The system uses efficient hash tables for O(1) average-case lookups and maintains sorted queues for optimal order processing and delivery.
-
-## Features
-
-### Recipe Management
-- Add new recipes with multiple ingredients and quantities
-- Remove recipes (with validation for pending orders)
-- Hash-based recipe lookup for fast access
-
-### Inventory Control
-- Track ingredient batches with expiration dates
-- FIFO (First-In-First-Out) consumption policy
-- Automatic expiration cleanup
-- Real-time quantity tracking across all batches
-
-### Order Processing
-- Accept orders for available recipes
-- Automatic ingredient availability checking
-- Queue orders waiting for ingredients
-- Prepare orders immediately when ingredients become available
-- Sort ready orders by creation time
-
-### Delivery System
-- Scheduled delivery truck departures
-- Weight-based loading optimization (heaviest orders first)
-- Capacity constraints
-- Automatic loading of ready orders
-
-## Data Structures
-
-- **Hash Tables**: O(1) average lookup for recipes, ingredients, and warehouse batches
-- **Sorted Linked Lists**: Maintain batches by expiration date, orders by time/weight
-- **Queues**: FIFO management for waiting and ready orders
-- **Global Time**: Discrete time steps for event-based simulation
 
 ## Input Format
 
@@ -92,57 +64,22 @@ rifornimento <ingredient_1> <quantity_1> <expiration_1> <ingredient_2> <quantity
 - `<time> <recipe> <quantity>` - Order loaded on truck
 - `errore` - Unknown command
 
-## Algorithm Highlights
-
-### Hash Function
-Uses DJB2 algorithm for string hashing with good distribution properties.
-
-### FIFO Inventory Management
-Batches are stored sorted by expiration date, ensuring oldest ingredients are consumed first to minimize waste.
-
-### Order Processing
-1. Check if all ingredients are available
-2. If yes → prepare immediately → add to ready queue
-3. If no → add to waiting queue
-4. When new inventory arrives → recheck all waiting orders
-
-### Delivery Optimization
-Orders are loaded onto trucks sorted by weight (heaviest first) until capacity is reached.
-
-## Compilation
+## Example Usage
+### Compilation
 
 ```bash
-gcc -Wall -Werror -std=gnu11 -O2 main.c -o main
+gcc -Wall -Werror -std=gnu11 -O2 main.c -o main.exe
 ```
 
-## Performance Characteristics
 
-- **Time Complexity**:
-  - Recipe lookup: O(1) average
-  - Order processing: O(n × m) where n = ingredients, m = batches per ingredient
-  - Warehouse cleanup: O(b) where b = total batches
-  
-- **Space Complexity**: O(r + b + o) where:
-  - r = number of recipes
-  - b = number of batches
-  - o = number of orders
+### Running the simulation
 
-## Design Decisions
+Using one of the already provided input files 
+```bash
+./main.exe < ./input/example.txt
+```
 
-### Hash Table Size
-Uses prime number 10007 for better distribution and fewer collisions.
-
-### Separate Chaining
-Hash collisions are resolved using linked lists at each table position.
-
-### Total Ingredient Tracking
-Maintains separate totals for quick availability checks without iterating through all batches.
-
-### Memory Management
-All dynamically allocated memory is properly freed (cleanup code provided but commented out in main for performance).
-
-## Example Usage
-
+Or with a custom input:
 ```
 3 100
 aggiungi_ricetta Pizza
@@ -161,10 +98,3 @@ accettato
 3 Pizza 2
 ```
 
-## Author
-
-Created for Algorithms and Informatics Principles class with strict memory and runtime requirements.
-
-## License
-
-Educational project - free to use and modify.
